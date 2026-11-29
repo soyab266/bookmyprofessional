@@ -487,7 +487,7 @@ export default function HomePage() {
         <section
           className="relative min-h-[460px] sm:min-h-[500px] lg:min-h-[520px] flex items-center bg-cover bg-right sm:bg-center bg-no-repeat overflow-hidden"
           style={{
-            backgroundImage: "url('/images/heroimage.png')",
+            backgroundImage: "url('/images/heroimage.webp')",
           }}
         >
           {/* Subtle mobile gradient overlay for pristine text readability without obscuring the professional */}
@@ -1059,7 +1059,7 @@ export default function HomePage() {
         <section
           className="relative py-14 sm:py-16 bg-cover bg-center bg-no-repeat overflow-hidden border-y border-border"
           style={{
-            backgroundImage: "url('/images/steps.png')",
+            backgroundImage: "url('/images/steps.webp')",
           }}
         >
           {/* Dark luxury overlay for optimal high contrast */}
@@ -1443,7 +1443,7 @@ export default function HomePage() {
         <section
           className="relative py-16 sm:py-20 lg:py-24 bg-cover bg-center bg-no-repeat overflow-hidden border-b border-border"
           style={{
-            backgroundImage: "url('/images/bg_2.png')",
+            backgroundImage: "url('/images/bg_2.webp')",
           }}
         >
           {/* Subtle dark backdrop overlay for high readability */}
