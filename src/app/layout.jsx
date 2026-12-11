@@ -1,4 +1,5 @@
 import { Inter, Poppins, Caveat } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { MarketplaceProvider } from "@/context/MarketplaceContext";
@@ -179,6 +180,7 @@ export default function RootLayout({ children }) {
             </MarketplaceProvider>
           </LocationProvider>
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
