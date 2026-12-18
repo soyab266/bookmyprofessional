@@ -37,6 +37,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { formatMoney } from "@/lib/money";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { BMP_CHAT_WHATSAPP_URL } from "@/lib/chat-whatsapp";
 import { getNextAvailableSlot, formatTime24to12 } from "@/lib/data/bookings";
 
 export default function ProfessionalDetailPage({ params }) {
@@ -255,6 +257,16 @@ export default function ProfessionalDetailPage({ params }) {
                 >
                   <MessageSquare className="w-4 h-4" />
                 </Link>
+                <a
+                  href={BMP_CHAT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-full bg-white/15 hover:bg-white/30 text-white backdrop-blur-md transition-colors"
+                  title="Chat on WhatsApp"
+                  aria-label="Chat on WhatsApp"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                </a>
                 <button
                   type="button"
                   onClick={toggleSave}
@@ -942,6 +954,16 @@ export default function ProfessionalDetailPage({ params }) {
                     <span>Book Appointment Now</span>
                   </Link>
                 )}
+
+                <a
+                  href={BMP_CHAT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-button transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4" />
+                  <span>Chat on WhatsApp</span>
+                </a>
 
                 <p className="text-[11px] text-center text-dark-500">
                   No payment charged until service milestones are confirmed.
