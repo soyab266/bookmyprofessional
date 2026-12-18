@@ -32,6 +32,8 @@ import {
 } from "lucide-react";
 import { insertContactMessage } from "@/lib/data/contacts";
 import { getSiteContent } from "@/lib/data/site-content";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+import { BMP_CHAT_WHATSAPP_URL } from "@/lib/chat-whatsapp";
 
 export default function ContactPage() {
   const [social, setSocial] = useState({});
@@ -271,15 +273,28 @@ export default function ContactPage() {
                       </p>
                     </div>
 
-                    <a
-                      href={c.href}
-                      target={c.href.startsWith("http") ? "_blank" : undefined}
-                      rel="noreferrer"
-                      className="mt-5 inline-flex items-center text-xs font-bold text-primary-600 hover:text-primary-700 group"
-                    >
-                      <span>{c.actionText}</span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
-                    </a>
+                    <div className="mt-5 flex items-center justify-between gap-3">
+                      <a
+                        href={c.href}
+                        target={c.href.startsWith("http") ? "_blank" : undefined}
+                        rel="noreferrer"
+                        className="inline-flex items-center text-xs font-bold text-primary-600 hover:text-primary-700 group"
+                      >
+                        <span>{c.actionText}</span>
+                        <ChevronRight className="w-3.5 h-3.5 ml-1 transition-transform group-hover:translate-x-1" />
+                      </a>
+                      {i === 0 ? (
+                        <a
+                          href={BMP_CHAT_WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-emerald-700 hover:bg-emerald-100 transition-colors"
+                        >
+                          <WhatsAppIcon className="w-3.5 h-3.5" />
+                          <span>Chat on WhatsApp</span>
+                        </a>
+                      ) : null}
+                    </div>
                   </div>
                 );
               })}
