@@ -2,6 +2,9 @@ import { readPublicTutors } from "@/lib/public-tutors";
 import TutorsHyderabadView from "./TutorsHyderabadView";
 
 // Rendered per request so the tutor list reflects the directory at load time.
+// Tutors come from the public API with the directory's own visibility rule
+// (active, verified, approved), so the page never lists a profile the
+// directory would hide.
 export const dynamic = "force-dynamic";
 
 const CITY = "Hyderabad";
