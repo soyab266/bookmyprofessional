@@ -1,5 +1,5 @@
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-export const PUBLIC_ROUTES = ["", "/professionals", "/how-it-works", "/about", "/contact", "/privacy", "/terms"];
+export const PUBLIC_ROUTES = ["", "/professionals", "/home-tutors-hyderabad", "/how-it-works", "/about", "/contact", "/privacy", "/terms"];
 const PAGE_SIZE = 1000;
 const MAX_PROFILES = 50000 - PUBLIC_ROUTES.length;
 

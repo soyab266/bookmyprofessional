@@ -450,6 +450,11 @@ export default function AboutPage() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/home-tutors-hyderabad" className="hover:text-white transition-colors">
+                    Home Tutors in Hyderabad
+                  </Link>
+                </li>
+                <li>
                   <Link href="/vendor" className="hover:text-white transition-colors">
                     Vendor Portal
                   </Link>

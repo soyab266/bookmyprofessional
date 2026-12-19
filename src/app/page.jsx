@@ -1586,6 +1586,11 @@ export default function HomePage() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/home-tutors-hyderabad" className="hover:text-white transition-colors">
+                    Home Tutors in Hyderabad
+                  </Link>
+                </li>
+                <li>
                   <Link href="/how-it-works" className="hover:text-white transition-colors">
                     How It Works
                   </Link>
