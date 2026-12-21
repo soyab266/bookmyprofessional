@@ -62,6 +62,25 @@ import { ikImage } from "@/lib/imagekit";
 import { useGeoLocation } from "@/hooks/useGeoLocation";
 import { useLocationSafe } from "@/context/LocationContext";
 
+// First paint of the "Explore Our Top Categories" tiles: the real home categories, in the admin
+// sort order, with the compressed ImageKit images the admin uploaded. Rendering these from the
+// start means the homepage never loads the large local /images/cat_*.jpg files; the DB fetch in
+// the component refreshes names, order and images when it lands.
+const INITIAL_CATEGORY_TILES = [
+  { name: "Doctor", icon: "https://ik.imagekit.io/1gjupycf7/4-logo_doctor-175d836c_9c6tsqKmA.png" },
+  { name: "Tutors", icon: "https://ik.imagekit.io/1gjupycf7/1-preview-tutor-logo-beautiful__1__TIV1CCT8e.png" },
+  { name: "Beauticians", icon: "https://ik.imagekit.io/1gjupycf7/8-logo_beautician2-0c9a6ae8_soMxiLzzk.png" },
+  { name: "Events & Weddings", icon: "https://ik.imagekit.io/1gjupycf7/2-preview-events-logo-beautiful_nxcpbgmrY.png" },
+  { name: "Photo & Video", icon: "https://ik.imagekit.io/1gjupycf7/3-preview-photographer-logo-beautiful_RN-7Tk7CR.png" },
+  { name: "Cleaners", icon: "https://ik.imagekit.io/1gjupycf7/3-logo_cleaner-7b765eb2_p4tVelb4b.png" },
+  { name: "Pest Control", icon: "https://ik.imagekit.io/1gjupycf7/6-logo_pest-d4e8cf82_5dzD3I2p-.png" },
+  { name: "Electricians", icon: "https://ik.imagekit.io/1gjupycf7/1-logo_electrician_full_b-e16e95f2_liYOGTXVA.png" },
+  { name: "Plumbers", icon: "https://ik.imagekit.io/1gjupycf7/2-logo_plumber-80af0829_WXrqZfJeT.png" },
+  { name: "AC & Appliance Repair", icon: "https://ik.imagekit.io/1gjupycf7/5-logo_ac-00bd6f6d_izBG-V58a.png" },
+  { name: "Packers & Movers", icon: "https://ik.imagekit.io/1gjupycf7/7-logo_movers-fe57b6e8_s_oZfzt_hz.png" },
+  { name: "Consultants", icon: "https://ik.imagekit.io/1gjupycf7/1-consultant-category-preview_RlO1RqPRR.png" },
+];
+
 // Scrolls the placeholder text only when it is wider than the input; static otherwise.
 function ScrollingPlaceholder({ text, className = "" }) {
   const boxRef = useRef(null);
@@ -157,9 +176,11 @@ export default function HomePage() {
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [isSubscribing, setIsSubscribing] = useState(false);
   // ponytail: active categories come from DB; styling map below provides image + color for known names.
-  const [activeCategories, setActiveCategories] = useState([]);
-  const [homeCategories, setHomeCategories] = useState([]);
-  const [categoryIcons, setCategoryIcons] = useState({});
+  const [activeCategories, setActiveCategories] = useState(() => INITIAL_CATEGORY_TILES.map((t) => t.name));
+  const [homeCategories, setHomeCategories] = useState(() => INITIAL_CATEGORY_TILES.map((t) => t.name));
+  const [categoryIcons, setCategoryIcons] = useState(() =>
+    Object.fromEntries(INITIAL_CATEGORY_TILES.map((t) => [t.name, t.icon]))
+  );
   const [marketing, setMarketing] = useState(DEFAULT_MARKETING);
   const [testimonials, setTestimonials] = useState(DEFAULT_TESTIMONIALS);
   const [social, setSocial] = useState({});
@@ -167,6 +188,9 @@ export default function HomePage() {
     let active = true;
     listCategoryTiles().then((tiles) => {
       if (!active) return;
+      // No tile images means the categories table was unreachable (default-name fallback): keep
+      // the built-in tiles above rather than swapping in the heavy local JPEGs.
+      if (!tiles.some((t) => t.icon)) return;
       setActiveCategories(tiles.map((t) => t.name));
       setHomeCategories(tiles.filter((t) => t.showOnHome).map((t) => t.name));
       setCategoryIcons(
