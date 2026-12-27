@@ -7,15 +7,23 @@ import { SERVICE_AREA_CITIES, canonicalServiceArea } from "./service-areas.js";
 
 export const CITY_CHIP_LIMIT = 8;
 
-// City pages that already exist on the site. Every other city opens the filtered directory.
-const CITY_PAGES = {
-  hyderabad: "/home-tutors-hyderabad",
-};
-
+// A chip opens the directory filtered to that city, so the visitor sees everyone in it.
 export function cityHref(city) {
-  const page = CITY_PAGES[String(city || "").trim().toLowerCase()];
-  if (page) return page;
   return `/professionals?location=${encodeURIComponent(String(city || "").trim())}`;
+}
+
+// One vote per professional per city, from the fields the directory filter reads.
+function addRowCounts(counts, rows) {
+  for (const row of rows || []) {
+    const served = new Set();
+    for (const area of Array.isArray(row.service_areas) ? row.service_areas : []) {
+      const city = canonicalServiceArea(area);
+      if (city) served.add(city);
+    }
+    const homeCity = canonicalServiceArea(row.city);
+    if (homeCity) served.add(homeCity);
+    for (const city of served) counts.set(city, (counts.get(city) || 0) + 1);
+  }
 }
 
 // Per-city counts from the public listing set the directory shows: active, verified,
@@ -32,17 +40,45 @@ export async function readServedCityCounts(client, pageSize = 1000) {
       .order("id", { ascending: true })
       .range(from, from + pageSize - 1);
     if (error) throw error;
-    for (const row of data || []) {
-      const served = new Set();
-      for (const area of Array.isArray(row.service_areas) ? row.service_areas : []) {
-        const city = canonicalServiceArea(area);
-        if (city) served.add(city);
-      }
-      const homeCity = canonicalServiceArea(row.city);
-      if (homeCity) served.add(homeCity);
-      for (const city of served) counts.set(city, (counts.get(city) || 0) + 1);
-    }
+    addRowCounts(counts, data);
     if (!data || data.length < pageSize) break;
+  }
+  return counts;
+}
+
+// The same read through the public API, for the server-rendered homepage: this is what
+// puts the chips in the first HTML instead of adding them after hydration. Cached for the
+// page's revalidation window, so a busy homepage does not re-read the directory per visit.
+export async function readServedCityCountsPublic({
+  url = process.env.NEXT_PUBLIC_SUPABASE_URL,
+  anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  fetcher = fetch,
+  pageSize = 1000,
+  revalidate = 300,
+} = {}) {
+  const counts = new Map();
+  if (!url || !anonKey) return counts;
+  for (let offset = 0; ; offset += pageSize) {
+    const endpoint = new URL(`${url.replace(/\/+$/, "")}/rest/v1/professionals`);
+    endpoint.search = new URLSearchParams({
+      select: "id,city,service_areas",
+      is_active: "eq.true",
+      verified: "eq.true",
+      verification_status: "eq.approved",
+      order: "id.asc",
+      offset: String(offset),
+      limit: String(pageSize),
+    }).toString();
+    const response = await fetcher(endpoint, {
+      headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+      next: { revalidate },
+      signal: AbortSignal.timeout(3500),
+    });
+    if (!response.ok) throw new Error(`city read failed with ${response.status}`);
+    const rows = await response.json();
+    if (!Array.isArray(rows)) throw new Error("city read returned no rows");
+    addRowCounts(counts, rows);
+    if (rows.length < pageSize) break;
   }
   return counts;
 }
