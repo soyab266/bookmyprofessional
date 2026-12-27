@@ -12,11 +12,15 @@ import {
   GraduationCap,
   Search,
   ArrowRight,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
 } from "lucide-react";
 
 const CITY = "Hyderabad";
 
-export default function TutorsHyderabadView({ directory }) {
+export default function TutorsHyderabadView({ directory, social = {} }) {
   const tutors = directory.rows;
   const count = directory.total ?? tutors.length;
   const prices = tutors.map((tutor) => tutor.price).filter((price) => price > 0);
@@ -433,7 +437,9 @@ export default function TutorsHyderabadView({ directory }) {
                   <span className="text-[#0070F3]">My</span>
                   <span>Professional</span>
                 </Link>
-                <span className="text-[11px] text-white/70 mt-0.5">Skilled People. Better Living.</span>
+                <span className="text-[11px] text-white/70 mt-0.5">
+                  Skilled People. Better Living.
+                </span>
               </div>
               <p className="mt-3 text-xs text-white/70 max-w-xs leading-relaxed">
                 Connecting you with verified professionals for high-quality, dependable services.
@@ -454,13 +460,13 @@ export default function TutorsHyderabadView({ directory }) {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/how-it-works" className="hover:text-white transition-colors">
-                    How It Works
+                  <Link href="/home-tutors-hyderabad" className="hover:text-white transition-colors">
+                    Home Tutors in Hyderabad
                   </Link>
                 </li>
                 <li>
-                  <Link href="/home-tutors-hyderabad" className="hover:text-white transition-colors">
-                    Home Tutors in Hyderabad
+                  <Link href="/vendor" className="hover:text-white transition-colors">
+                    Vendor Portal
                   </Link>
                 </li>
                 <li>
@@ -472,11 +478,11 @@ export default function TutorsHyderabadView({ directory }) {
             </div>
 
             <div>
-              <h3 className="font-heading text-sm font-bold text-white mb-3">Legal &amp; Safety</h3>
+              <h3 className="font-heading text-sm font-bold text-white mb-3">Legal & Safety</h3>
               <ul className="space-y-2 text-xs text-white/70">
                 <li>
                   <Link href="/terms" className="hover:text-white transition-colors">
-                    Terms &amp; Conditions
+                    Terms & Conditions
                   </Link>
                 </li>
                 <li>
@@ -486,7 +492,17 @@ export default function TutorsHyderabadView({ directory }) {
                 </li>
                 <li>
                   <Link href="/refund" className="hover:text-white transition-colors">
-                    Refund &amp; Cancellation
+                    Refund & Cancellation
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms#payments-escrow-protection" className="hover:text-white transition-colors">
+                    Payment Protection
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms#professional-verification" className="hover:text-white transition-colors">
+                    Verification Standard
                   </Link>
                 </li>
               </ul>
@@ -495,15 +511,11 @@ export default function TutorsHyderabadView({ directory }) {
             <div>
               <h3 className="font-heading text-sm font-bold text-white mb-3">Support</h3>
               <p className="text-xs text-white/70 mb-2">
-                Have a question or need help with a booking?
+                Have a question or need assistance with a booking?
               </p>
-              <ul className="space-y-1.5 text-xs text-white/70">
-                <li>support@bookmyprofessional.com</li>
-                <li>+91 89193 28705</li>
-              </ul>
               <Link
                 href="/contact"
-                className="mt-3 inline-flex items-center text-xs font-semibold text-primary-400 hover:text-primary-300"
+                className="inline-flex items-center text-xs font-semibold text-primary-400 hover:text-primary-300"
               >
                 Contact Support Desk →
               </Link>
@@ -513,15 +525,25 @@ export default function TutorsHyderabadView({ directory }) {
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/60 gap-3">
             <p>© {new Date().getFullYear()} BookMyProfessional. All rights reserved.</p>
             <div className="flex items-center gap-4">
-              <Link href="/terms" className="hover:text-white transition-colors">
-                Terms
-              </Link>
-              <Link href="/privacy" className="hover:text-white transition-colors">
-                Privacy
-              </Link>
-              <Link href="/refund" className="hover:text-white transition-colors">
-                Refunds
-              </Link>
+              {[
+                { key: "facebook", Icon: Facebook, label: "Facebook" },
+                { key: "instagram", Icon: Instagram, label: "Instagram" },
+                { key: "linkedin", Icon: Linkedin, label: "LinkedIn" },
+                { key: "youtube", Icon: Youtube, label: "YouTube" },
+              ]
+                .filter(({ key }) => social[key])
+                .map(({ key, Icon, label }) => (
+                  <a
+                    key={key}
+                    href={social[key]}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={label}
+                    className="hover:text-white transition-colors"
+                  >
+                    <Icon className="w-4 h-4" />
+                  </a>
+                ))}
             </div>
           </div>
         </div>
