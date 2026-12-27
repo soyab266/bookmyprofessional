@@ -1,37 +1,25 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
-import { readServedCityCounts, cityChips, cityHref } from "@/lib/served-cities";
+import { readServedCityCountsPublic, cityChips, cityHref } from "@/lib/served-cities";
 
 // Homepage city row: one tap to a city that actually has professionals listed.
-// The list is read from the live directory, so it never offers a city with nobody in it.
-export default function CityChips() {
-  const [cities, setCities] = useState([]);
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const counts = await readServedCityCounts(createClient());
-        if (active) setCities(cityChips(counts));
-      } catch {
-        // A failed read is not evidence that a city has nobody listed: show no row rather than a wrong one.
-        if (active) setCities([]);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
+// Rendered on the server from the live directory, so the chips are in the page's first
+// HTML (crawlable, no JavaScript needed) and never offer a city with nobody in it.
+export default async function CityChips() {
+  let cities = [];
+  try {
+    cities = cityChips(await readServedCityCountsPublic());
+  } catch {
+    // A failed read is not evidence that a city has nobody listed: show no row rather than a wrong one.
+    cities = [];
+  }
 
   if (cities.length === 0) return null;
 
   return (
     <section aria-label="Browse professionals by city" className="bg-surface border-b border-border">
       <div className="mx-auto max-w-[1300px] px-4 sm:px-6 lg:px-8 py-3">
-        <div className="flex items-center gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="mr-1 shrink-0 text-xs font-semibold text-dark-700">
             Browse by city:
           </span>
