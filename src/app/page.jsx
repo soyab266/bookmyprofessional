@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
+import CityChips from "@/components/CityChips";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
 import { listProfessionals } from "@/lib/data/professionals";
@@ -674,26 +675,13 @@ export default function HomePage() {
                   </div>
                 )}
 
-                {/* Popular Tags */}
-                <div className="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
-                  <span className="font-semibold text-dark-700 mr-1">
-                    Popular:
-                  </span>
-                  {(activeCategories.length > 0 ? activeCategories.slice(0, 6) : []).map((service) => (
-                    <button
-                      key={service}
-                      type="button"
-                      onClick={() => handleCategoryClick(service)}
-                      className="rounded-full border border-border bg-surface/90 px-3 py-1 text-xs text-dark-700 hover:border-primary-300 hover:text-primary-600 hover:bg-primary-50/50 shadow-xs transition-colors cursor-pointer"
-                    >
-                      {service}
-                    </button>
-                  ))}
-                </div>
               </form>
             </div>
           </div>
         </section>
+
+        {/* BROWSE BY CITY: solid strip under the hero, aligned with the categories heading below */}
+        <CityChips />
 
         {/* EXPLORE OUR TOP CATEGORIES SECTION */}
         <section id="categories" className="py-12 sm:py-14 bg-surface border-b border-border scroll-mt-14">
