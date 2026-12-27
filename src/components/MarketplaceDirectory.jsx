@@ -159,6 +159,13 @@ export default function MarketplaceDirectory({ preview = false, initialDirectory
     if (cat) setSelectedCategory(cat);
   }, []);
 
+  // Deep link from the home city row: /professionals?location=Hyderabad preselects the city.
+  // ponytail: mount-only, same as the category link above — later chip clicks win.
+  useEffect(() => {
+    const loc = new URLSearchParams(window.location.search).get("location");
+    if (loc) setSelectedLocation(loc);
+  }, []);
+
   const categories = useMemo(
     () => [
       { id: "all", label: "All Categories" },
