@@ -40,6 +40,15 @@ export default async function CityChips() {
             All cities
           </Link>
         </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="mr-1 shrink-0 text-xs font-semibold text-dark-700">Popular:</span>
+          <Link
+            href="/home-tutors-hyderabad"
+            className="text-xs font-medium text-primary-700 underline underline-offset-2 hover:text-primary-600"
+          >
+            Home tutors in Hyderabad
+          </Link>
+        </div>
       </div>
     </section>
   );
